@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orbital: ISS Live Tracker</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="globe.css?v=7">
+</head>
+<body>
+  <header class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <ellipse cx="16" cy="16" rx="14" ry="5" fill="none" stroke="currentColor" stroke-width="1" opacity=".5" transform="rotate(-30 16 16)"/>
+      <circle cx="25" cy="9" r="2.6" fill="#ffb02e"/>
+    </svg>
+    <div>
+      <h1>ORBITAL</h1>
+      <span>ISS live tracker</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Telemetry</h2>
+      <span id="status" class="chip">Connecting</span>
+    </div>
+
+    <div class="grid">
+      <div class="stat"><span class="label">Latitude</span><span class="value" id="lat">--</span></div>
+      <div class="stat"><span class="label">Longitude</span><span class="value" id="lon">--</span></div>
+      <div class="stat"><span class="label">Altitude</span><span class="value" id="alt">--</span></div>
+      <div class="stat"><span class="label">Speed</span><span class="value" id="speed">--</span></div>
+    </div>
+
+    <div class="over">Distance from <b id="cityName">your city</b>: <span id="dist">--</span></div>
+
+    <div class="units">
+      <button type="button" data-unit="km" class="on">Kilometres</button>
+      <button type="button" data-unit="mi">Miles</button>
+    </div>
+
+    <label class="toggle"><input type="checkbox" id="follow"> Follow the ISS</label>
+    <label class="toggle plain"><input type="checkbox" id="daynight" checked> Show day and night</label>
+  </section>
+
+  <aside class="passes">
+    <div class="card-head">
+      <h2>Passes over <span id="passCity">your city</span></h2>
+      <span id="tzLabel" class="tz"></span>
+    </div>
+    <div id="nextPass" class="next">Calculating…</div>
+    <ul id="passList" class="pass-list"></ul>
+  </aside>
+
+  <div class="banner">
+    <span class="banner-kicker" id="bannerKicker">Locating the ISS</span>
+    <span id="bannerPlace">···</span>
+    <span id="bannerCoords"></span>
+  </div>
+
+  <div class="legend">
+    <span><i class="key past"></i>Where it has been</span>
+    <span><i class="key future"></i>Where it is going</span>
+    <span><i class="key you"></i>You</span>
+  </div>
+
+  <div class="scrubber">
+    <div class="scrub-top">
+      <span class="scrub-title">Time travel</span>
+      <span id="scrubTime">Loading…</span>
+      <button type="button" id="scrubNow">Back to now</button>
+    </div>
+    <input type="range" id="scrub" min="-90" max="90" step="1" value="0" disabled>
+    <div class="scrub-ticks"><span>90 min ago</span><span>Now</span><span>90 min ahead</span></div>
+  </div>
+
+  <div class="hint">Drag to rotate · Scroll to zoom</div>
+
+  <div id="globe"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.2/dist/globe.gl.min.js"></script>
+  <script src="daynight.js?v=7"></script>
+  <script src="region.js?v=7"></script>
+  <script src="globe.js?v=7"></script>
+</body>
+</html>
