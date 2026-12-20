@@ -15,7 +15,7 @@ const globe = Globe()(document.getElementById("globe"))
   .atmosphereAltitude(0.2);
 
 // 2. Markers: the ISS (red, floating above the surface) and you (blue, on the ground)
-const iss = { lat: 0, lng: 0, alt: 0.02, radius: 0.7, color: "red", label: "ISS" };
+const iss = { lat: 0, lng: 0, alt: 0.02, radius: 0.7, color: "rgba(0,0,0,0)", label: "ISS" };
 const me = { lat: MY_CITY.lat, lng: MY_CITY.lon, alt: 0.01, radius: 0.6, color: "#4fd8ff", label: MY_CITY.name };
 
 globe
@@ -333,7 +333,8 @@ const ghost = { lat: 0, lng: 0, alt: 0.02, radius: 0.7, color: "#ffffff", label:
 function refreshPoints() {
   const markers = ghost.active ? [me, iss, ghost] : [me, iss];
   globe.pointsData(markers);
-  globe.labelsData(markers);
+  globe.labelsData(markers.filter((d) => d !== iss));   // the satellite icon replaces the ISS text
+  globe.htmlElementsData(ghost.active ? [iss, ghost] : [iss]);   // the satellite emoji
 }
 
 // "Now", moved by the slider
@@ -454,3 +455,25 @@ function updateBanner() {
   $("bannerCoords").textContent = fmtCoord(spot.lat, "N", "S") + "  ·  " + fmtCoord(spot.lng, "E", "W");
 }
 setInterval(updateBanner, 1000);
+
+
+// ---- Satellite icon instead of a dot ----
+// An "HTML element" is an ordinary web page element that globe.gl pins to a spot on the globe.
+function makeIcon(extraClass) {
+  const el = document.createElement("div");
+  el.className = "iss-icon " + extraClass;
+  el.textContent = "\u{1F6F0}\uFE0F";            // the satellite emoji
+  return el;
+}
+const issIcon = makeIcon("");
+const ghostIcon = makeIcon("ghost");
+
+globe
+  .htmlLat((d) => d.lat)
+  .htmlLng((d) => d.lng)
+  .htmlAltitude(0.03)
+  .htmlElement((d) => (d === ghost ? ghostIcon : issIcon))
+  .htmlTransitionDuration(0)
+  // hide the icon while the ISS is on the far side of the Earth
+  .htmlElementVisibilityModifier((el, visible) => { el.style.opacity = visible ? (el.classList.contains("ghost") ? 0.6 : 1) : 0; });
+refreshPoints();
